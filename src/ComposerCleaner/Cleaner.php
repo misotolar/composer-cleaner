@@ -51,8 +51,16 @@ class Cleaner
 				if (!$packageName->isDir()) {
 					continue;
 				}
+
+				$ignore = null;
 				$name = $packageVendor->getFileName() . '/' . $packageName->getFileName();
-				$ignore = $ignorePaths[$name] ?? null;
+				foreach ($ignorePaths as $offset => $value) {
+					if (fnmatch($offset, $name)) {
+						$ignore = $value;
+						break;
+					}
+				}
+
 				if ($ignore === true) {
 					$this->io->write("Composer cleaner: Skipped package $name", true, IOInterface::VERBOSE);
 				} else {
